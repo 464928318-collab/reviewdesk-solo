@@ -1,0 +1,12 @@
+{
+  "name": "reviewdesk-solo",
+  "version": "0.3.0",
+  "productName": "准备上传·离线版",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node manual/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "mac": "npm run build && npm test && python3 desktop/build-mac.py"
+  }
+}

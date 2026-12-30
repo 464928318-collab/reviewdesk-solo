@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <link rel="icon" href="data:image/png;base64,@@BRAND_FAVICON@@">
+  <title>准备上传 · 离线版</title>
+  <style>/* MAIN_CSS */</style>
+  <style>/* SCREENSHOT_CSS */</style>
+  <style>/* HISTORY_CSS */</style>
+  <style>/* DESK_CSS */</style>
+  <style>/* PLAYER_CSS */</style>
+  <style>/* REVIEW_CSS */</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 13h.1m4 2h4m4-2h.1"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5m-5 6h5m8-6h5m-5 6h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.8a.9.9 0 0 1 1.4-.8l10 6.2a1 1 0 0 1 0 1.6l-10 6.2a.9.9 0 0 1-1.4-.8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m13-13-9 6 9 6z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M10 4 5 9H2v6h3l5 5zM14 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M10 4 5 9H2v6h3l5 5zm5 5 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M4 8h4V4m8 0v4h4m0 8h-4v4m-8 0v-4H4"/></symbol>
+    <symbol id="i-point" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9z"/></symbol>
+    <symbol id="i-range" viewBox="0 0 24 24"><path d="M7 5H3v14h4m10-14h4v14h-4M8 12h8"/></symbol>
+    <symbol id="i-shot" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M20 16a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3zM8 8h7m-7 5h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 13h10l1-13m-8 3v6m4-6v6m-5-9V4h6v3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16m6-11-3 3 3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><rect x="3" y="4" width="17" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m3 17 5-4 3 2 4-4 5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 5h10M4 11h7M4 17h4M17 5v15m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><img class="brand-wordmark" src="data:image/png;base64,@@BRAND_DARK@@" alt="准备上传 · 视频审片"><span class="brand-mode">离线版</span></div>
+      <div class="desk-name"><svg><use href="#i-folder"/></svg><input id="project-title" maxlength="60" value="本地审片" aria-label="项目名称" title="点击修改项目名称，用于导出意见"><svg><use href="#i-edit"/></svg></div>
+      <div class="top-actions">
+        <div class="more-wrap" id="more-wrap">
+          <button type="button" class="quiet" id="more-btn" aria-label="更多" aria-expanded="false" aria-controls="more-actions"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3.7"><path d="M4 12h.01M12 12h.01M20 12h.01"/></svg><span>更多</span></button>
+          <div class="more-actions" id="more-actions" hidden>
+            <button type="button" id="open-manual"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>图文使用教程</button>
+            <button type="button" id="menu-practice"><svg><use href="#i-check"/></svg>打开复审演练</button>
+            <button type="button" id="menu-demo"><svg><use href="#i-film"/></svg>打开示例视频</button>
+          </div>
+        </div>
+        <button type="button" class="quiet keys-button" id="keys" aria-label="设置快捷键" title="设置快捷键"><svg><use href="#i-keys"/></svg><span>快捷键</span></button>
+        <button type="button" id="import-return" title="导入剪辑师保存的 HTML 进度副本"><svg><use href="#i-upload"/></svg><span>导入回传</span></button>
+        <input id="return-file" type="file" accept=".html,.htm,text/html" hidden>
+        <button type="button" id="open-video" title="打开本地视频"><svg><use href="#i-folder"/></svg><span>打开视频</span></button>
+        <button type="button" id="export" class="primary" disabled><svg><use href="#i-export"/></svg><span>导出意见</span></button>
+        <input id="file-input" multiple type="file" accept="video/*,.mkv,.mov,.avi,.m4v,.mp4,.webm" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell workspace" id="workspace">
+    <div class="desk" id="desk">
+      <aside id="library" aria-label="项目文件">
+        <div class="rail-heading"><h2>项目文件 <span id="queue-count" class="note-count">0</span></h2><button class="icon-button quiet" id="order-files" aria-label="按文件名排序" title="按文件名排序"><svg><use href="#i-sort"/></svg></button><button class="quiet icon-button" id="collapse-library" title="收起文件栏（F）" aria-label="收起文件栏"><svg><use href="#i-panel"/></svg></button></div>
+        <label class="find-file"><svg><use href="#i-search"/></svg><input type="search" placeholder="搜索文件" aria-label="搜索文件" id="file-search"></label>
+        <div id="queue" aria-live="polite"></div>
+        <div class="rail-actions"><label><input type="checkbox" id="autoplay-next"> 顺序连播</label><button type="button" id="add-files"><svg><use href="#i-plus"/></svg>添加视频</button></div>
+      </aside>
+      <section class="player-panel" aria-label="视频预览">    <div class="media-heading">
+      <button class="quiet icon-button" id="expand-library" title="项目文件（F）" aria-label="展开项目文件"><svg><use href="#i-panel"/></svg></button><div class="media-heading-icon"><svg><use href="#i-film"/></svg></div>
+      <div class="media-heading-text">
+        <h1 id="media-title">离线审片</h1>
+        <p id="media-meta">拖入视频即可开始</p>
+      </div>
+      <div class="media-options">
+        <button type="button" id="compare-open" disabled><svg><use href="#i-film"/></svg>对比旧版</button>
+        
+      </div>
+      <input id="compare-file" type="file" accept="video/*,.mkv,.mov,.avi,.m4v,.mp4,.webm" hidden>
+    </div>
+
+
+        <div class="video-pair" id="video-pair">
+          <div class="current-view">
+            <div class="version-heading" id="current-view-label" hidden>新版</div>
+            <div class="screen" id="screen">
+          <video id="video" preload="auto" playsinline hidden aria-label="审片视频"></video>
+          <button type="button" class="center-play" id="center-play" aria-label="播放视频" hidden><svg><use href="#i-play"/></svg></button>
+          <div class="screen-empty" id="screen-empty">
+            <svg class="empty-art" viewBox="0 0 212 124" aria-hidden="true">
+              <defs><linearGradient id="tile" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4a716f"/><stop offset="1" stop-color="#1f353a"/></linearGradient></defs>
+              <g transform="rotate(-10,94,62)"><rect x="37" y="18" width="121" height="78" rx="9" fill="#202d32" stroke="#466360"/><path d="M49 28h14m5 0h6" stroke="#77af9c"/></g>
+              <rect x="56" y="27" width="124" height="78" rx="9" fill="url(#tile)" stroke="#8bbeb3"/>
+              <circle fill="#ffc989" stroke="none" cx="147" cy="48" r="8"/><path d="M57 83 89 48l38 35 15-15 37 23v6q0 7-7 7H64q-7 0-7-7Z" fill="#213b3e" stroke="none"/><path d="m57 89 42-22 23 12 19-5 38 18" stroke="#719b8f"/>
+              <circle cx="116" cy="66" r="21" fill="#a9eddb" stroke="none"/><path d="M111 56v20l15-10Z" stroke="#122825" fill="#122825"/>
+              <path d="M20 77h10m-5-5v10m154-68h9m-4-5v10m9 56h5" stroke="#91cebc"/></svg>
+            <strong id="screen-empty-title">打开本地视频</strong>
+            <span id="screen-empty-text">将视频拖到这里，或从电脑中选择。</span>
+            <div class="screen-empty-actions"><button type="button" class="primary" id="resume-video">选择视频</button><button type="button" class="quiet" id="open-demo">打开示例</button></div>
+          </div>
+            </div>
+          </div>
+          <div class="old-view" id="old-view" hidden>
+            <div class="version-heading"><span id="old-title">旧版</span><button type="button" class="icon-button quiet" id="compare-close" aria-label="关闭旧版对比" title="关闭旧版对比"><svg><use href="#i-close"/></svg></button></div>
+            <div class="screen old-screen"><video id="old-video" preload="auto" playsinline muted aria-label="旧版视频"></video></div>
+          </div>
+        </div>
+        <div class="compare-tools" id="compare-tools" hidden>
+          <label class="compare-follow"><input id="compare-follow" type="checkbox" checked>跟随新版播放</label>
+          <span class="compare-clock" id="compare-clock"><span class="compare-clock-current"></span><span class="compare-clock-old"></span></span>
+          <div class="old-step" id="old-step" hidden><button type="button" class="icon-button quiet" id="old-frame-back" title="旧版上一帧" aria-label="旧版上一帧"><svg><use href="#i-prev"/></svg></button><button type="button" class="icon-button quiet" id="old-frame-next" title="旧版下一帧" aria-label="旧版下一帧"><svg><use href="#i-next"/></svg></button></div>
+          <button type="button" id="compare-anchor" title="关闭跟随后，分别找到两个版本中的同一画面" disabled>记录对应位置</button>
+          <div id="compare-message" class="compare-message" role="status"></div>
+        </div>
+        <div class="transport">
+          <div class="transport-group">
+            <button type="button" class="icon-button quiet" id="prev-frame" aria-label="上一帧" title="上一帧（←）" disabled><svg><use href="#i-prev"/></svg></button>
+            <button type="button" class="icon-button quiet" id="play" aria-label="播放" title="播放或暂停（空格）" disabled><svg><use href="#i-play"/></svg></button>
+            <button type="button" class="icon-button quiet" id="next-frame" aria-label="下一帧" title="下一帧（→）" disabled><svg><use href="#i-next"/></svg></button>
+            <span id="timecode" class="timecode"><strong>00:00.000</strong><span>/ 00:00</span></span>
+          </div>
+          <div class="transport-group right">
+            <div class="skip-group">
+              <button type="button" class="icon-button quiet" id="prev-note" aria-label="上一条意见" title="上一条意见（↑）" disabled><svg><use href="#i-left"/></svg></button>
+              <button type="button" class="icon-button quiet" id="next-note" aria-label="下一条意见" title="下一条意见（↓）" disabled><svg><use href="#i-right"/></svg></button>
+            </div>
+            <button type="button" class="icon-button quiet" id="mute" title="静音" aria-label="静音"><svg><use href="#i-volume"/></svg></button>
+            <select id="rate" aria-label="播放速度" title="播放速度">
+              <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+            <button type="button" class="icon-button quiet" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#i-max"/></svg></button>
+          </div>
+        </div>
+        <div class="compact-note-bar" aria-label="审片标记">
+          <button type="button" class="mark-button" id="compact-point" disabled><svg><use href="#i-point"/></svg>打点</button>
+          <button type="button" class="mark-button range-button" id="compact-range" disabled><svg><use href="#i-range"/></svg><span id="compact-range-label">片段</span></button>
+          <button type="button" class="icon-button quiet" id="compact-cancel-range" aria-label="取消片段" title="取消片段" hidden><svg><use href="#i-close"/></svg></button>
+          <button type="button" id="notes-toggle" aria-controls="notes-panel" aria-expanded="false"><svg><use href="#i-note"/></svg>审阅意见 <span class="note-count" id="compact-note-count">0</span></button>
+        </div>
+        <div class="note-tools">
+          <button type="button" id="add-point" class="mark-button" title="在当前画面打点（M）" disabled><svg><use href="#i-point"/></svg>打点 <kbd>M</kbd></button>
+          <button type="button" id="add-range" class="mark-button range-button" title="开始或结束片段标记（Shift + M）" disabled><svg><use href="#i-range"/></svg><span id="range-label">片段</span><kbd>⇧ M</kbd></button>
+        </div>
+        <div class="range-status" id="range-status" hidden><span id="range-status-text"></span><button type="button" id="cancel-range" class="icon-button quiet" title="取消片段" aria-label="取消片段"><svg><use href="#i-close"/></svg></button></div>
+        <div class="timeline-panel">
+          <div class="timeline-view-controls" aria-label="时间线范围">
+            <button type="button" id="timeline-start" disabled>跳到开头</button>
+            <button type="button" id="timeline-end" disabled>跳到结尾</button>
+            <button type="button" id="timeline-zoom-out" aria-label="缩小时间线" disabled>−</button>
+            <button type="button" id="timeline-zoom-in" aria-label="放大时间线" disabled>＋</button>
+          </div>
+          <div class="ruler" id="ruler" aria-hidden="true"></div>
+          <div class="timeline" id="timeline">
+            <div class="timeline-seek" id="timeline-seek" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true"></div>
+            <div id="progress" class="timeline-progress"></div>
+            <div class="timeline-grid" aria-hidden="true"></div>
+            <div id="markers"></div>
+            <div class="playhead" id="playhead" aria-hidden="true"></div>
+          </div>
+          <div class="timeline-footer"><div class="legend"><span><i class="legend-point"></i>单点</span><span><i class="legend-range"></i>片段</span></div><span class="frame-label" id="frame-label">帧 —</span></div>
+        </div>
+        <form class="composer" id="composer" hidden>
+          <div class="composer-heading"><span id="composer-time" class="note-time"></span><strong id="composer-title">添加意见</strong><span id="draft-status" role="status"></span><button type="button" class="icon-button quiet" id="close-composer" aria-label="取消编辑" title="取消编辑"><svg><use href="#i-close"/></svg></button></div>
+          <textarea id="note-text" rows="2" maxlength="10000" placeholder="写下这段画面需要调整的内容" aria-label="意见内容"></textarea>
+          <div class="attachments"><div id="draft-image" class="draft-image" hidden>
+            <button type="button" class="image-preview" id="edit-draft-image" title="编辑已添加的截图" aria-label="编辑已添加的截图"><img id="draft-thumbnail" alt="标注截图"></button>
+            <button type="button" class="icon-button remove-image" id="remove-draft-image" aria-label="移除截图" title="移除截图"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div id="references"></div></div>
+          <div class="composer-actions">
+            <select id="note-category" aria-label="意见分类"><option value="">分类</option></select>
+            <button type="button" class="quiet" id="capture"><svg><use href="#i-shot"/></svg><span id="capture-label">截图标注</span></button>
+            <button type="button" class="quiet" id="add-reference" title="添加参考图，也可粘贴图片"><svg><use href="#i-attach"/></svg>参考图</button>
+            <input id="reference-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <button type="submit" class="primary" id="save-note" title="保存意见（⌘ / Ctrl + Enter）">保存意见</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="notes-divider" class="notes-divider" role="separator" aria-label="调整审阅意见面板宽度" aria-orientation="vertical" aria-controls="notes-panel" tabindex="0"></div>
+      <aside class="notes-panel" id="notes-panel" aria-label="审阅意见">
+        <div class="notes-heading">
+          <h2><svg><use href="#i-note"/></svg>审阅意见 <span class="note-count" id="note-count">0</span></h2>
+          <button type="button" class="icon-button quiet notes-close" id="notes-close" title="收起审阅意见" aria-label="收起审阅意见"><svg><use href="#i-close"/></svg></button>
+          <div class="notes-tabs" role="group" aria-label="意见版本">
+            <button type="button" id="current-notes-tab" aria-pressed="true">本版意见</button>
+            <button type="button" id="history-notes-tab" aria-pressed="false" disabled>历史意见</button>
+          </div>
+        </div>
+        <div class="quick-filter">
+          <div class="filter-line"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="open" aria-pressed="false">待修改</button><button data-filter="done" aria-pressed="false" title="剪辑已修改，待导演复审">待复审</button><button data-filter="returned" aria-pressed="false">返修</button><button data-filter="approved" aria-pressed="false">通过</button>
+          <button class="icon-button quiet" id="search-toggle" title="搜索意见" aria-label="搜索意见" aria-expanded="false"><svg><use href="#i-search"/></svg></button></div>
+          <div id="filters" hidden><input id="note-search" type="search" placeholder="搜索内容、时间码" aria-label="搜索意见内容"><select id="category-filter" aria-label="筛选分类"><option value="">全部分类</option></select></div>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+        <div id="resolution"><div class="review-links"><button id="review-start" type="button" disabled><svg><use href="#i-check"/></svg><span>逐条复审</span></button><button id="redo-export" type="button" hidden>导出返修单</button></div><div><span id="resolution-count">已修改 0 / 0</span><button type="button" id="copy-all" class="quiet" disabled title="复制当前筛选的时间码和文字"><svg><use href="#i-copy"/></svg>复制清单</button></div><progress max="1" value="0" aria-label="意见修改进度"></progress></div>
+        <section class="history-panel" id="history-panel" aria-label="历史意见" hidden>
+          <div class="history-toolbar">
+            <button type="button" id="history-import"><svg><use href="#i-upload"/></svg><span>导入旧版意见</span></button>
+            <input id="history-input" type="file" accept=".json,application/json" hidden>
+            <span class="history-details" id="history-details"></span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="workspace-footer"><span id="storage-status" class="storage-status" role="status"><span></span>仅保存在本机</span><span id="tip-keys"><kbd>空格</kbd>播放 / 暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>M</kbd>打点　<kbd>⇧ M</kbd>片段</span><button type="button" class="text-button" id="demo-link">打开示例视频</button></footer>
+    <div class="drag-overlay" id="drag-overlay" hidden><div><svg><use href="#i-upload"/></svg><strong>松开以导入回传 HTML 或打开视频</strong></div></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <dialog class="app-dialog flow-modal" id="import-dialog" aria-labelledby="import-title">
+      <div class="dialog-heading"><h2 id="import-title">导入剪辑进度</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭回传预览"><svg><use href="#i-close"/></svg></button></div>
+      <div class="flow-content">
+        <h3 id="return-title"></h3><p id="return-description"></p>
+        <div id="return-counts"></div><div id="return-items"></div>
+        <p id="return-hint" role="status"></p>
+      </div>
+      <div class="dialog-actions"><button type="button" data-close>取消</button><button id="view-existing" hidden>查看复审记录</button><button class="primary" id="apply-return" disabled>确认导入</button></div>
+    </dialog>
+    <dialog class="app-dialog" id="reject-dialog" aria-labelledby="reason-title">
+      <div class="dialog-heading"><h2 id="reason-title">打回返修</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭返修"><svg><use href="#i-close"/></svg></button></div>
+      <form id="reason-form">
+        <div class="flow-content">
+          <div id="reason-time"></div><p id="reason-original"></p>
+          <label for="return-reason">返修说明 <small>选填，最多 500 字</small></label>
+          <textarea id="return-reason" maxlength="500" rows="4" placeholder="告诉剪辑师还有哪里需要调整"></textarea>
+          <p>原意见和配图会保留。请导出返修单，再发给剪辑师。</p>
+        </div>
+        <div class="dialog-actions"><button type="button" data-close>取消</button><button type="submit" id="confirm-reject">确认打回</button></div>
+      </form>
+    </dialog>
+    <dialog id="review-dialog" class="app-dialog" aria-labelledby="review-title">
+      <div class="dialog-heading"><h2 id="review-title">逐条复审</h2><span id="review-media"></span><button type="button" class="icon-button quiet" data-close aria-label="关闭逐条复审"><svg><use href="#i-close"/></svg></button></div>
+      <div class="review-body">
+        <section class="review-watch">
+          <div class="watch-heading"><span id="review-playing"></span><button type="button" id="use-source" hidden>查看原片</button><button type="button" id="pick-revision"><svg><use href="#i-folder"/></svg>选择修订片</button><input id="revision-file" type="file" accept="video/*,.mov,.mp4,.webm,.m4v,.mkv" hidden></div>
+          <div class="review-screen"><video playsinline controls id="revision-video" aria-label="复审播放"></video><p id="no-revision" hidden>选择修订片，按原意见的时间码定位画面。</p></div>
+          <div id="review-warning" role="status"></div>
+        </section>
+        <section class="review-detail">
+          <div id="decision-stats"></div>
+          <div id="decision-note"></div>
+          <div id="review-nav"><button id="previous-review"><svg><use href="#i-left"/></svg>上一条</button><span id="review-counter"></span><button id="next-review">下一条<svg><use href="#i-right"/></svg></button></div>
+        </section>
+      </div>
+      <div class="review-bottom"><div id="review-feedback" role="status"></div><button type="button" id="jump-review">下一条待复审</button><button type="button" id="export-redo" class="primary">导出返修单</button></div>
+    </dialog>
+    <dialog class="app-dialog" id="export-dialog" aria-labelledby="export-title">
+      <div class="dialog-heading"><h2 id="export-title">导出意见</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭导出"><svg><use href="#i-close"/></svg></button></div>
+      <form id="export-form">
+        <div id="export-summary"></div>
+        <div class="author-line"><label>审片人<input id="byline" placeholder="选填" maxlength="40"></label><label>导出范围<select id="export-scope"><option value="all">全部本版意见</option><option value="open">待修改和需返修</option><option value="returned">仅需返修</option><option value="visible">当前筛选结果</option></select></label></div>
+        <div id="format-list">
+          <label><input type="radio" name="format" value="pdf" checked><span><b>PDF 图文清单</b><em>推荐发给剪辑师</em><small>按时间码排好意见和图片，手机、电脑都能看。</small></span></label>
+          <label><input type="radio" name="format" value="html"><span><b>HTML 交互审片单</b><small>用浏览器打开，可放大截图、勾选进度、关联原片跳转。</small></span></label>
+          <label><input type="radio" name="format" value="csv"><span><b>CSV 表格</b><small>用于 Excel 跟进进度，只含文字与时间码，不含图片。</small></span></label>
+          <label><input type="radio" name="format" value="json"><span><b>JSON 意见包</b><small>保留时间码和图片，供下次在「历史意见」中导入。</small></span></label>
+        </div>
+        <p id="export-help">只导出已保存的本版意见，不含视频、草稿或历史意见。</p>
+        <div class="dialog-actions"><button type="button" data-close>取消</button><button class="primary" id="save-export" type="submit">导出 PDF</button></div>
+      </form>
+    </dialog>
+    <dialog id="manual-dialog" class="app-dialog manual-dialog" aria-label="图文使用教程">
+      <div class="dialog-heading"><h2>离线审片帮助</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭教程"><svg><use href="#i-close"/></svg></button></div>
+      <iframe id="guide-frame" title="图文使用教程"></iframe>
+    </dialog>
+    <dialog id="shortcut-dialog" class="app-dialog shortcut-dialog" aria-labelledby="shortcuts-title">
+      <div class="dialog-heading"><h2 id="shortcuts-title">快捷键</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭快捷键"><svg><use href="#i-close"/></svg></button></div>
+      <form class="shortcut-form" id="shortcut-form">
+        <p class="shortcut-hint">点击当前按键，再按下你想用的键。设置仅保存在本机。</p>
+        <div id="shortcut-settings" class="shortcut-settings"></div>
+        <p id="shortcut-feedback" class="shortcut-feedback" role="status"></p>
+        <div class="dialog-actions shortcut-actions"><button type="button" id="shortcut-reset">恢复默认</button><button type="button" data-close>取消</button><button type="submit" id="shortcut-save" class="primary">保存快捷键</button></div>
+      </form>
+    </dialog>
+    <dialog id="image-dialog" class="app-dialog image-dialog" aria-labelledby="image-title">
+      <div class="dialog-heading"><h2 id="image-title">标注截图</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭截图"><svg><use href="#i-close"/></svg></button></div>
+      <img id="image-dialog-img" alt="意见中的标注截图">
+    </dialog>
+    <dialog id="delete-dialog" class="app-dialog" aria-labelledby="delete-title">
+      <div class="dialog-heading"><h2 id="delete-title">删除意见</h2><button type="button" class="icon-button quiet" data-close aria-label="关闭删除确认"><svg><use href="#i-close"/></svg></button></div>
+      <p class="dialog-description">确定删除这条意见及其标注截图？</p>
+      <div class="dialog-actions"><button type="button" data-close>取消</button><button type="button" class="danger" id="delete-confirm">删除意见</button></div>
+    </dialog>
+  </main>
+  <iframe id="print-frame" title="打印意见" hidden></iframe>
+  <script type="application/octet-stream" id="demo-video-data">/* DEMO_DATA */</script>
+  <script>/* FRAMES_CODE */</script>
+  <script>/* SCREENSHOT_CODE */</script>
+  <script>/* ALIGNMENT_CODE */</script>
+  <script>/* HISTORY_CODE */</script>
+  <script>/* SHORTCUTS_CODE */</script>
+  <script>/* TIMELINE_UTILITIES */</script>
+  <script>/* HANDOFF_CODE */</script>
+  <script>/* DESK_CODE */</script>
+  <script>/* PLAYER_CODE */</script>
+  <script type="application/json" id="practice-data">/* PRACTICE_DATA */</script>
+  <script>/* RETURN_CODE */</script>
+  <script>/* STATE_CODE */</script>
+  <script>/* REVIEW_CODE */</script>
+  <script>/* MAIN_CODE */</script>
+</body>
+</html>

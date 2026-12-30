@@ -1,0 +1,119 @@
+.shot-editor {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(1120px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  background: var(--panel, #1c2121);
+  color: var(--ink, #ecf1ef);
+  border: 1px solid var(--border, #39403f);
+  border-radius: 14px;
+  box-shadow: 0 26px 86px #0009;
+  font: 14px/1.5 var(--sans, system-ui);
+}
+.shot-editor::backdrop { background: #06100fc7; backdrop-filter: blur(3px); }
+.shot-editor [hidden] { display: none; }
+.shot-editor-header,
+.shot-editor-toolbar,
+.shot-editor-footer,
+.shot-editor-tools,
+.shot-editor-actions,
+.shot-editor-style,
+.shot-editor-colors,
+.shot-editor-weights { display: flex; align-items: center; gap: 3px; }
+.shot-editor-header { padding: 6px 12px 6px 18px; gap: 13px; }
+.shot-editor-header h2 { margin: 0; font-size: 15px; font-weight: 650; }
+.shot-editor-counter { color: var(--muted); font-size: 12px; margin-right: auto; }
+.shot-editor-content { background: #090d0e; }
+.shot-editor-stage {
+  position: relative;
+  width: min(100%, max(130px, calc((100dvh - 201px) * var(--shot-ratio, 1.7778))));
+  margin-inline: auto;
+  overflow: hidden;
+}
+.shot-editor-stage canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; outline: 0; user-select: none; }
+.shot-editor .shot-editor-text {
+  box-sizing: border-box;
+  position: absolute;
+  width: min(15rem, 100%);
+  max-height: 100%;
+  padding: 6px 8px;
+  color: #fff;
+  background: #171d1ef5;
+  border: 1px solid #a5eddc;
+  border-radius: 6px;
+  box-shadow: 0 3px 16px #0005;
+  font: inherit;
+  resize: none;
+}
+.shot-editor-toolbar {
+  background: var(--raised, #242a2a);
+  border-bottom: 1px solid var(--border);
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 9px 12px;
+}
+.shot-editor button {
+  box-sizing: border-box;
+  flex: none;
+  min-height: 34px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.shot-editor button.shot-action { width: 34px; height: 34px; padding: 0; }
+.shot-editor .shot-action svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.75; }
+.shot-editor button:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 9%, transparent); border-color: transparent; }
+.shot-editor button[data-remove]:hover:not(:disabled) { color: #ff9499; }
+.shot-editor button:focus-visible, .shot-editor textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.shot-editor button:disabled { opacity: .35; cursor: default; }
+.shot-editor .shot-action[aria-pressed="true"],
+.shot-editor .shot-action[aria-pressed="true"]:hover:not(:disabled) { color: var(--mint-ink, #102922); background: var(--mint, #a7efdc); }
+.shot-editor-style { gap: 14px; }
+.shot-editor button.shot-editor-swatch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+}
+.shot-editor-swatch::before { content: ""; width: 17px; height: 17px; border-radius: 50%; background: var(--swatch); }
+.shot-editor-swatch[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--raised, #242a2a), 0 0 0 3.5px var(--swatch); }
+.shot-editor-weights { padding: 2px; gap: 1px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.shot-editor button[data-weight] { width: 31px; height: 26px; min-height: 0; border-radius: 5px; padding: 0; }
+.shot-editor button[data-weight]::after { content: ""; width: 17px; height: calc(3px * var(--weight)); border-radius: 4px; background: currentColor; }
+.shot-editor button[data-weight][aria-pressed="true"] { color: var(--mint); background: color-mix(in srgb, var(--mint) 13%, transparent); }
+.shot-editor-footer { justify-content: flex-end; gap: 8px; padding: 9px 14px 10px 18px; }
+.shot-editor-status { min-height: 18px; margin: 0 auto 0 0; color: var(--muted); font-size: 12px; }
+.shot-editor button.shot-editor-save { background: var(--mint, #a7efdc); border-color: transparent; color: var(--mint-ink, #102922); padding-inline: 16px; }
+.shot-editor button.shot-editor-save:hover:not(:disabled) { background: #c2f5eb; }
+@media (max-width: 900px) {
+  .shot-editor-toolbar { padding: 6px 9px; gap: 6px; }
+  .shot-editor-tools, .shot-editor-colors, .shot-editor-actions { gap: 1px; }
+  .shot-editor button.shot-action { width: 30px; }
+  .shot-editor-style { gap: 8px; }
+}
+@media (max-width: 780px) {
+  .shot-editor-stage { width: min(100%, max(130px, calc((100dvh - 259px) * var(--shot-ratio, 1.7778)))); }
+  .shot-editor-tools { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .shot-editor { width: calc(100% - 10px); }
+  .shot-editor button.shot-action { width: 28px; }
+  .shot-editor-style, .shot-editor-actions { width: 100%; justify-content: space-between; }
+  .shot-editor-stage { width: min(100%, max(130px, calc((100dvh - 312px) * var(--shot-ratio, 1.7778)))); }
+  .shot-editor-footer { padding: 7px 10px; flex-wrap: wrap; }
+  .shot-editor-status { flex-basis: 100%; }
+}

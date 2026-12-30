@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>图文使用教程 · 准备上传 · 离线版</title>
+<style>
+:root { color-scheme:dark; --bg:#151919; --mint:#a7efdc; --secondary:#a3b3af; --line:#34403e; --surface:#1c2322 }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--bg); color:#ebf2ef; font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+button,input { font:inherit; color:inherit }
+button,a { cursor:pointer; -webkit-tap-highlight-color:transparent }
+:focus-visible { outline:2px solid var(--mint);outline-offset:3px }
+.layout { max-width:1200px; margin:auto; display:grid; grid-template-columns:225px minmax(0,1fr); gap:clamp(24px,4vw,60px); padding:0 clamp(20px,3.4vw,48px) }
+header { position:sticky; top:0; align-self:start; padding:26px 0; max-height:100vh; overflow:auto; background:var(--bg); z-index:2 }
+h1,h2,p,figure,ol,dd,dl { margin:0 }
+h1 { font-size:19px; font-weight:650; letter-spacing:.02em }
+.sub { font-size:12px; letter-spacing:.07em; color:var(--mint) }
+input { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); min-width:0; display:block; margin:18px 0 14px }
+input::placeholder {color:var(--secondary)}
+nav a { color:#bdccc8; display:flex; align-items:center; gap:11px; padding:10px 9px; border-radius:7px; text-decoration:none; margin-bottom:4px; font-weight:500 }
+nav a:hover { background:var(--surface); color:#fff }
+nav a[aria-current] { color:var(--mint); background:#233633 }
+nav span, h2 span { font-family:ui-monospace,monospace; font-size:12px; font-weight:500; font-variant-numeric:tabular-nums; color:var(--secondary) }
+nav a[aria-current] span { color:inherit }
+#match { font-size:12px; color:var(--secondary); margin-top:12px; }
+main { min-width:0; padding-bottom:48px }
+section { padding:29px 0 32px; border-bottom:1px solid var(--line) }
+section:last-of-type {border:0}
+h2 { display:flex; align-items:center; gap:12px; font-size:clamp(20px,2.5vw,26px); font-weight:650; line-height:1.4; outline:none!important }
+h2 span { display:inline-grid; place-items:center; width:32px; height:28px; flex:none; color:var(--mint); background:#243935; border-radius:7px; font-size:14px }
+.lead { margin:10px 0 20px; color:#c3cfcc; font-size:15px }
+figure {margin-bottom:22px}
+.zoom {position:relative; padding:0; background:var(--surface); display:block; border:1px solid #3e4c49; border-radius:10px; overflow:hidden; width:100%; cursor:zoom-in}
+.zoom:hover {border-color:var(--mint)}
+.zoom img {display:block; width:100%; height:auto;}
+.zoom span {position:absolute;bottom:8px;right:8px;background:#07100fdf;padding:3px 9px;border-radius:6px;font-size:12px;border:1px solid #ffffff38}
+figcaption {margin:8px 1px 0;color:var(--secondary);font-size:13px}
+ol {list-style:none;padding:0;counter-reset:step}
+li {counter-increment:step;position:relative;padding-left:33px;margin-bottom:17px}
+li::before {content:counter(step); display:grid; place-items:center; position:absolute; left:0; top:2px; width:21px; height:21px; font-size:12px; font-weight:600; border:1px solid #405953; color:var(--mint); border-radius:50%}
+li strong {font-size:15px;font-weight:600} li p {color:#c1cecb;margin-top:3px}
+aside {border-left:3px solid #7ddac2; background:#1e2c29; padding:12px 15px; color:#d0e7e0; border-radius:0 7px 7px 0}
+dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:0 22px;margin-bottom:20px}
+dl div {display:flex;align-items:center;gap:14px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+kbd {display:block;white-space:nowrap;border:1px solid #41514e; background:#24302e; color:var(--mint); border-radius:5px;padding:2px 8px; font:13px/1.55 ui-monospace,monospace}
+dd {text-align:right}
+#empty {margin:38px 0;color:var(--secondary)}
+#reset,#close-photo {background:#25332f; border:1px solid #475d56; border-radius:7px; padding:6px 12px; color:var(--mint)}
+#reset {margin-top:12px}
+dialog {border:none;background:transparent;padding:0;color:inherit;width:98vw;max-width:none;max-height:99dvh;text-align:center}
+dialog::backdrop {background:rgba(5,9,8,.96)}
+dialog img {display:block; width:100%; height:auto; object-fit:contain; max-height:calc(98dvh - 60px); margin:0 auto; cursor:zoom-out}
+dialog div {display:flex;align-items:center;justify-content:space-between;gap:12px; text-align:left;padding:6px 10px; font-size:13px}
+#close-photo {flex:none}
+body:has(dialog[open]) {overflow:hidden}
+@media(max-width:780px){
+ .layout {display:block;padding:0 16px}
+ header {padding:10px 0 7px;border-bottom:1px solid var(--line);max-height:none}
+ .sub,h1 {display:none}
+ input {margin:0 0 6px;padding:6px 10px}
+ nav {display:flex;gap:4px;overflow:auto;scrollbar-width:thin}
+ nav a {flex:none;gap:6px;font-size:13px;padding:6px 8px;margin:0}
+ #match {position:absolute;left:-10000px}
+ section {padding:20px 0 24px;scroll-margin-top:112px}
+}
+@media(max-height:380px){header{position:static}section{scroll-margin-top:0}}
+</style></head>
+<body><div class="layout">
+<header><div class="sub">准备上传 · 离线版</div><h1>图文使用教程</h1>
+<input id="find" type="search" autocomplete="off" aria-label="搜索教程" placeholder="搜索步骤，如 打点、导出">
+<nav aria-label="教程目录"><a href="#start"><span>01</span>开始审片</a>
+<a href="#files"><span>02</span>项目文件与连播</a>
+<a href="#player"><span>03</span>音量、画面与时间线</a>
+<a href="#notes"><span>04</span>打点、片段与参考图</a>
+<a href="#annotate"><span>05</span>截图标注</a>
+<a href="#compare"><span>06</span>对比旧版与历史意见</a>
+<a href="#export"><span>07</span>导出修改清单</a>
+<a href="#share"><span>08</span>给剪辑师看</a>
+<a href="#receive"><span>09</span>导入剪辑师回传的 HTML</a>
+<a href="#director"><span>10</span>逐条复审修订片</a>
+<a href="#redo"><span>11</span>打回返修与再次回传</a>
+<a href="#keys"><span>12</span>常用快捷键</a></nav><div id="match" role="status" aria-live="polite"></div></header>
+<main>
+<section id="start" aria-labelledby="title-start">
+  <h2 id="title-start" tabindex="-1"><span>01</span>开始审片</h2>
+  <p class="lead">先点「打开示例」试一遍。按 M 写下第一条意见，点「保存意见」，就能导出带时间码的修改清单。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看开始审片配图">
+      <img src="manual-images/overview.png" alt="中间看片和打点，右侧核对审阅意见。点一条意见的时间码，就能回到对应画面。" width="1472" height="892">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>中间看片和打点，右侧核对审阅意见。点一条意见的时间码，就能回到对应画面。</figcaption>
+  </figure>
+  <ol><li><strong>打开本机视频</strong><p>点「选择视频」或顶栏「打开视频」，也可以直接把文件拖进窗口。核对片名和时长。遇到无法播放的素材，可试用 H.264 编码的 MP4。</p></li><li><strong>逐帧检查</strong><p>单击画面或按空格播放、暂停。点时间线跳到大致位置，再按 ← 或 → 逐帧检查。若显示「约第」几帧，帧号为估算值。</p></li><li><strong>继续上次审阅</strong><p>重启后点「继续上次审阅」，按提示重选同名、同一版本的原片。核对进度、意见和草稿。要重看示例，点「更多 → 打开示例视频」。</p></li><li><strong>试一次导演复审</strong><p>点「更多 → 打开复审演练」，把一条示例意见从「待修改」切到「已修改 · 待复审」。点「逐条复审」练习通过、打回和导出返修单。</p></li></ol>
+  
+  <aside>窄窗口中可点「审阅意见」展开面板。需要再看教程时，从「更多 → 图文使用教程」打开。</aside>
+</section>
+<section id="files" aria-labelledby="title-files">
+  <h2 id="title-files" tabindex="-1"><span>02</span>项目文件与连播</h2>
+  <p class="lead">一次打开多段视频，按文件名排好顺序。每段视频分别记录进度和意见。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看项目文件与连播配图">
+      <img src="manual-images/files.png" alt="在「项目文件」里搜索或切换片子。看不到左栏时，按 F 或点片名前的展开按钮。" width="910" height="886">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>在「项目文件」里搜索或切换片子。看不到左栏时，按 F 或点片名前的展开按钮。</figcaption>
+  </figure>
+  <ol><li><strong>添加视频</strong><p>点「打开视频」或左下角「添加视频」，一次多选，也可以把几个视频一起拖进窗口。点顶栏项目名可修改导出时使用的名称。</p></li><li><strong>整理列表</strong><p>输入文件名搜索。点「按文件名排序」切换正序和倒序。点另一段视频旁的 × 可从列表移除，原片和保存过的意见仍然保留。</p></li><li><strong>按顺序播放</strong><p>勾选「顺序连播」。当前视频播完后，会按列表顺序接着播放下一个已打开的文件。先保存正在编辑的意见，以免连播中断。</p></li><li><strong>重新关联原片</strong><p>重启后，标有「重新选片」的条目需要重新选择原视频。也可以一次多选原片，恢复这一批文件的播放。</p></li></ol>
+  
+  <aside>文件栏记录最近使用的片名。请保留原片和原文件名，方便下次接着审。</aside>
+</section>
+<section id="player" aria-labelledby="title-player">
+  <h2 id="title-player" tabindex="-1"><span>03</span>音量、画面与时间线</h2>
+  <p class="lead">先听清声音，再放大画面看细节。播放器里的调整不会更改原视频。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看音量、画面与时间线配图">
+      <img src="manual-images/player.png" alt="播放器下方的喇叭调节预览音量，倍速菜单控制播放速度，取景框按钮调整画面大小。" width="1472" height="892">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>播放器下方的喇叭调节预览音量，倍速菜单控制播放速度，取景框按钮调整画面大小。</figcaption>
+  </figure>
+  <ol><li><strong>调节声音和倍速</strong><p>点喇叭，拖动音量条。点浮层内的喇叭可静音或恢复，按 Esc 收起。本机会记住音量和静音状态。点「1×」选择 0.5× 至 3× 的速度，每档相差 0.25×。</p></li><li><strong>放大画面</strong><p>点「适应」或取景框图标，选「原大」查看原始尺寸，或选 150% 至 400% 放大。按住画面拖动查看边缘，选「适应」恢复全图。双画面对比时，两边自动适应。</p></li><li><strong>预览与定位</strong><p>鼠标悬停时间线，可预览该处画面和时间码。单击定位，按 ↑ 或 ↓ 跳到相邻意见。</p></li><li><strong>放大时间线</strong><p>点「＋」「−」，或在时间线上滚动鼠标滚轮，以光标所在位置为中心缩放。放大后横向滚动或按住 Shift 滚动平移，点「全片」复位。</p></li></ol>
+  
+  <aside>画面缩放用来看细节，时间线缩放用来分开相邻的标记。滚动时间线时视频会暂停。</aside>
+</section>
+<section id="notes" aria-labelledby="title-notes">
+  <h2 id="title-notes" tabindex="-1"><span>04</span>打点、片段与参考图</h2>
+  <p class="lead">只改一帧就打点。问题持续一段时间，就标记片段。可以同时附上当前画面和希望剪辑师参考的图片。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看打点、片段与参考图配图">
+      <img src="manual-images/compose.png" alt="核对时间码，写清修改要求，选择分类。用「截图标注」指出问题，用「参考图」说明想要的效果。" width="1472" height="892">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>核对时间码，写清修改要求，选择分类。用「截图标注」指出问题，用「参考图」说明想要的效果。</figcaption>
+  </figure>
+  <ol><li><strong>标记位置</strong><p>停在目标画面，点「打点」或按 M。标记片段时，在起点和终点各按一次 Shift + M，也可先点「片段」再点「结束片段」。</p></li><li><strong>附上参考图</strong><p>点「参考图」选图，也可以在意见输入框按 ⌘ + V 粘贴图片。每条意见最多 4 张参考图，单张不超过 20 MB，支持 PNG、JPEG 和 WebP。点缩略图放大，点 × 移除。</p></li><li><strong>保留草稿</strong><p>编辑时草稿自动保存在本机。等到「草稿已保存」再切片或退出。重开同一原视频，看到「已恢复草稿」即可继续。取消编辑并确认舍弃会清掉这份草稿。</p></li><li><strong>保存意见</strong><p>点「保存意见」或按 ⌘ + Enter。到「本版意见」核对时间码和配图，需要补充时点编辑按钮。只有已保存的意见才会导出。</p></li><li><strong>筛选和跟进</strong><p>按「全部」「待修改」「待复审」「返修」「通过」筛选意见。点放大镜可搜索内容、返修说明或时间码，也可按分类查找。底部分别显示剪辑已改和导演通过的数量。</p></li><li><strong>手动记录进度</strong><p>剪辑师口头告知已改时，也可以点意见上的「待修改」，手动切到「已修改 · 待复审」。再次点击可改回待修改。</p></li></ol>
+  
+  <aside>点单条意见的复制图标，或用「复制清单」复制当前筛选结果的时间码和文字。要把图片一起发出去，请用「导出意见」。</aside>
+</section>
+<section id="annotate" aria-labelledby="title-annotate">
+  <h2 id="title-annotate" tabindex="-1"><span>05</span>截图标注</h2>
+  <p class="lead">在意见框点「截图标注」，打开该时间点的画面。片段意见截取起点画面。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看截图标注配图">
+      <img src="manual-images/annotate.png" alt="画好标记后可以单独选中，拖动位置或调整大小。点「使用截图」把结果带回意见框。" width="1162" height="824">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>画好标记后可以单独选中，拖动位置或调整大小。点「使用截图」把结果带回意见框。</figcaption>
+  </figure>
+  <ol><li><strong>指出改动位置</strong><p>在底部工具栏选方框、直线、箭头、圆形或画笔，再选颜色和线条粗细。拖动绘制。要在已有标记上叠画，按住 Option 再拖动。</p></li><li><strong>写字或遮挡</strong><p>选「文字」，点画面输入，按回车确认。双击已有文字可改字，拖右下角可调字号。需要遮挡时用「矩形马赛克」或「马赛克笔」，发送前请放大核对。</p></li><li><strong>调整单个标记</strong><p>按 V 进入「选择与移动」。选中后拖动移位，用方向键微调，拖控制点调整大小，按 Delete 删除。误操作可点「撤销」或「重做」。</p></li><li><strong>保存并复查</strong><p>点「使用截图」，确认意见框出现缩略图，再点「保存意见」。之后可在本机编辑这条意见，点「编辑截图」继续调整。</p></li></ol>
+  
+  <aside>0.1.0 版保存的截图已经合成，旧标记无法单独拆开，仍可追加新标记。导出的配图同样是合成图。</aside>
+</section>
+<section id="compare" aria-labelledby="title-compare">
+  <h2 id="title-compare" tabindex="-1"><span>06</span>对比旧版与历史意见</h2>
+  <p class="lead">先打开要审的新版，再选旧版。历史意见仅供对照，不会覆盖本版意见。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看对比旧版与历史意见配图">
+      <img src="manual-images/compare.png" alt="对比时核对两边的片名与时间码。剪辑有增删时，两版同一画面的时间码可能不同。" width="1472" height="892">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>对比时核对两边的片名与时间码。剪辑有增删时，两版同一画面的时间码可能不同。</figcaption>
+  </figure>
+  <ol><li><strong>打开两版原片</strong><p>点「对比旧版」，选择旧视频。等待画面匹配完成，勾选「跟随新版播放」，拖动新版播放位置核对。</p></li><li><strong>必要时手动对齐</strong><p>没有找到对应画面时，取消「跟随新版播放」，让两版分别停在同一镜头的相同画面。点「记录对应位置」，再打开跟随。</p></li><li><strong>导入上次记录</strong><p>点「历史意见 → 导入旧版意见」，选择上次审旧片时导出的 JSON 意见包。可以先导入再选旧片。若提示不匹配，请核对原片和意见包是否属于同一版。</p></li><li><strong>核对修改结果</strong><p>点旧意见的时间码，查看对应画面。未匹配到的镜头需手动核对。需要写新意见时，切回「本版意见」再打点。</p></li></ol>
+  
+  <aside>导入新版意见包时，历史意见还会显示导演判定和返修说明，仅供查看。单个 JSON 文件最多 64 MB、5000 条意见。收到剪辑师的 HTML 进度副本时，请用顶栏「导入回传」。</aside>
+</section>
+<section id="export" aria-labelledby="title-export">
+  <h2 id="title-export" tabindex="-1"><span>07</span>导出修改清单</h2>
+  <p class="lead">剪辑师不用安装客户端。只需要看文字和图片时，直接发 PDF。需要勾选进度或按时间码看片时，发 HTML。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看导出修改清单配图">
+      <img src="manual-images/export.png" alt="「导出意见」默认选中「PDF 图文清单」。需要回传进度时，像图中这样选「HTML 交互审片单」。" width="720" height="720">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>「导出意见」默认选中「PDF 图文清单」。需要回传进度时，像图中这样选「HTML 交互审片单」。</figcaption>
+  </figure>
+  <ol><li><strong>确定范围</strong><p>先在当前视频保存至少一条意见，再点顶栏「导出意见」。审片人可选填。默认导出「全部本版意见」，也可选「待修改和需返修」「仅需返修」或「当前筛选结果」。</p></li><li><strong>发图文清单</strong><p>保留默认选项，点「导出 PDF」，选好保存位置。点「在访达中显示」找到文件，打开检查时间码、文字、标注截图和参考图，再通过常用聊天工具或邮件把 PDF 发给剪辑师。</p></li><li><strong>发交互审片单</strong><p>选「HTML 交互审片单」并点「导出 HTML」。把这一个文件发给剪辑师即可。下一章介绍如何打开和回传进度。</p></li><li><strong>留表格或意见包</strong><p>「CSV 表格」可用 Excel 跟进，含文字和时间码，不含图片。「JSON 意见包」保留时间码和配图，供下次在「历史意见」中导入。</p></li></ol>
+  
+  <aside>每次仅导出当前视频已保存的本版意见，不含原视频、草稿或历史意见。应用不会自动发送文件。如提示保存受限，请及时导出并核对文件。</aside>
+</section>
+<section id="share" aria-labelledby="title-share">
+  <h2 id="title-share" tabindex="-1"><span>08</span>给剪辑师看</h2>
+  <p class="lead">收到 HTML 后，先下载到电脑，再用浏览器打开。没有原视频也能离线看时间码、文字和配图。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看给剪辑师看配图">
+      <img src="manual-images/share.png" alt="在「剪辑修改单」中，点图放大，勾选已处理的意见。需要看片时，再选择本机原片。" width="1092" height="1104">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>在「剪辑修改单」中，点图放大，勾选已处理的意见。需要看片时，再选择本机原片。</figcaption>
+  </figure>
+  <ol><li><strong>查看修改要求</strong><p>搜索文字、类别或时间码，勾选「只看未完成」集中处理剩余意见。点配图查看大图，按 Esc 关闭。</p></li><li><strong>按时间码看片</strong><p>点「选择本机原片」，选择与单据同名、同一版本的视频。关联成功后，点时间码跳到相应画面。若提示片名、大小或时长不符，先核对版本。</p></li><li><strong>勾选已改的意见</strong><p>每改完一条就勾选该条。标有「导演已通过」的意见已锁定。收到返修单后，按单上的返修说明继续调整。</p></li><li><strong>回传处理进度</strong><p>关闭或刷新页面前点「保存进度副本」，把新下载的「修改进度.html」发回导演，另发修订片。要继续这一轮修改，打开刚保存的副本。</p></li><li><strong>打印或留档</strong><p>点「打印 / PDF」可打印全部意见，或在打印窗口中另存为 PDF。</p></li></ol>
+  
+  <aside>勾选只在当前页面生效。发回最初收到的修改单，导演看不到新进度。请先保存副本，再打开副本核对勾选结果。</aside>
+</section>
+<section id="receive" aria-labelledby="title-receive">
+  <h2 id="title-receive" tabindex="-1"><span>09</span>导入剪辑师回传的 HTML</h2>
+  <p class="lead">收到剪辑师保存的 HTML 进度副本后，把文件拖进离线版。应用会在本机查找原来的意见，先显示匹配结果。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看导入剪辑师回传的 HTML配图">
+      <img src="manual-images/receive.png" alt="在「导入剪辑进度」里核对片名和「新增待复审」「保持不变」「跳过」的条数，确认无误再点「确认导入」。" width="876" height="604">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>在「导入剪辑进度」里核对片名和「新增待复审」「保持不变」「跳过」的条数，确认无误再点「确认导入」。</figcaption>
+  </figure>
+  <ol><li><strong>选进度副本</strong><p>一次只拖入一个 HTML，也可以点顶栏「导入回传」选择文件。若提示选到了最初的修改单，请剪辑师勾选后点「保存进度副本」，发回新文件。</p></li><li><strong>核对匹配结果</strong><p>应用会核对视频版本、意见编号、轮次、时间码、文字和分类。列表会说明跳过原因，如重复、已删除或已改动。若找不到原记录，请在导出修改单的设备上重开当时的原片。</p></li><li><strong>确认导入</strong><p>只有匹配成功且新勾选的意见会变成「已修改 · 待复审」。未勾选的意见保留本机状态，旧单不会覆盖导演判定。找到原意见但没有新增进度时，可点「查看复审记录」核对。</p></li><li><strong>找到待复审意见</strong><p>正在审这段原片时，切回「本版意见」，点「待复审」。若当前没有打开这段原片，只要找到本机记录，确认导入后就会打开逐条复审窗口。</p></li></ol>
+  
+  <aside>单个进度副本最多 128 MB、5000 条意见。超限时按分类筛选，分批导出「当前筛选结果」再回传。0.2.0 旧版副本会核对片名、大小和时长，只接收能按时间范围、文字和分类唯一匹配且未进入新一轮的意见。</aside>
+</section>
+<section id="director" aria-labelledby="title-director">
+  <h2 id="title-director" tabindex="-1"><span>10</span>逐条复审修订片</h2>
+  <p class="lead">剪辑师勾选的意见导入后会标为「已修改 · 待复审」。导演看过修订片、确认修改符合要求后，再点「通过」。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看逐条复审修订片配图">
+      <img src="manual-images/director.png" alt="在「逐条复审」中选择修订片，对照画面、原意见和配图，逐条决定通过或打回。" width="1472" height="892">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>在「逐条复审」中选择修订片，对照画面、原意见和配图，逐条决定通过或打回。</figcaption>
+  </figure>
+  <ol><li><strong>打开复审窗口</strong><p>点「本版意见」右下角的「逐条复审」。点「选择修订片」，打开剪辑师另发的视频。原片已打开时，可点「查看原片」对照，再点「查看修订片」切回。</p></li><li><strong>确认对应镜头</strong><p>播放器按原片时间码定位。剪辑师若增删了镜头或调整了节奏，请手动拖到对应画面，检查整个片段。点意见下的截图可放大核对。</p></li><li><strong>给出判定</strong><p>核对无误点「通过」。还需修改就点「打回」，可补充返修说明后确认。也可以直接在「本版意见」里对待复审的意见操作。</p></li><li><strong>继续复审</strong><p>点「下一条待复审」找到还没判定的意见。也可以点上方状态数字，跳到下一条该状态的意见。用「上一条」「下一条」回看其他意见。误点通过或打回时，点「撤销判定」恢复到待复审。</p></li></ol>
+  
+  <aside>时间码只作参考。还没有拿到修订片时，可以先导入进度，等收到视频后再判定。</aside>
+</section>
+<section id="redo" aria-labelledby="title-redo">
+  <h2 id="title-redo" tabindex="-1"><span>11</span>打回返修与再次回传</h2>
+  <p class="lead">把未达要求的意见集中发给剪辑师。原意见、标注截图和参考图都会保留，剪辑师能看到这次补充的要求。</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="放大查看打回返修与再次回传配图">
+      <img src="manual-images/redo.png" alt="在「打回返修」中核对时间码和原意见，写下还需调整的地方，再点「确认打回」。" width="776" height="564">
+      <span aria-hidden="true">＋ 放大</span>
+    </button><figcaption>在「打回返修」中核对时间码和原意见，写下还需调整的地方，再点「确认打回」。</figcaption>
+  </figure>
+  <ol><li><strong>写清返修要求</strong><p>点「打回」。返修说明选填，最多 500 字。可以写「字幕再向上移一行，别遮住右下角的署名」。点「确认打回」，可在「返修」筛选中找到这条意见。</p></li><li><strong>导出返修单</strong><p>点「导出返修单」，默认选中「HTML 交互审片单」和「仅需返修」。核对条数后点「导出 HTML」，把这份最新的返修单发给剪辑师。</p></li><li><strong>收回新进度</strong><p>请剪辑师在最新返修单上重新勾选，点「保存进度副本」，发回新副本和修订片。把副本拖进离线版并确认导入，逐条复审这次改动。</p></li></ol>
+  
+  <aside>上一轮的进度副本不能覆盖这次判定。若返修后仍收到旧单，请剪辑师从最新返修单保存进度副本。</aside>
+</section>
+<section id="keys" aria-labelledby="title-keys">
+  <h2 id="title-keys" tabindex="-1"><span>12</span>常用快捷键</h2>
+  <p class="lead">下表列出默认按键。先让光标离开文字输入框，再使用播放和打点快捷键。</p>
+  
+  
+  <dl><div><dt><kbd>⌘ + O</kbd></dt><dd>打开本地视频</dd></div><div><dt><kbd>F</kbd></dt><dd>展开或收起项目文件</dd></div><div><dt><kbd>空格</kbd></dt><dd>播放或暂停</dd></div><div><dt><kbd>← / →</kbd></dt><dd>上一帧或下一帧</dd></div><div><dt><kbd>↑ / ↓</kbd></dt><dd>上一处或下一处意见</dd></div><div><dt><kbd>K / L</kbd></dt><dd>降低或提高播放速度</dd></div><div><dt><kbd>M</kbd></dt><dd>添加单点意见</dd></div><div><dt><kbd>Shift + M</kbd></dt><dd>开始或结束片段</dd></div><div><dt><kbd>= / −</kbd></dt><dd>放大或缩小时间线</dd></div><div><dt><kbd>Home / End</kbd></dt><dd>跳到开头或结尾</dd></div><div><dt><kbd>⌘ + Enter</kbd></dt><dd>保存正在编辑的意见</dd></div><div><dt><kbd>⌘ + Shift + E</kbd></dt><dd>导出意见</dd></div><div><dt><kbd>V</kbd></dt><dd>截图中选择与移动标记</dd></div><div><dt><kbd>Delete</kbd></dt><dd>删除选中的标记</dd></div><div><dt><kbd>⌘ + Z</kbd></dt><dd>撤销截图标注</dd></div><div><dt><kbd>⌘ + Shift + Z</kbd></dt><dd>重做截图标注</dd></div></dl>
+  <aside>点顶栏「快捷键」，在列表里点要更改的按键，按下新组合，再点「保存快捷键」。要还原设置，点「恢复默认」后保存。</aside>
+</section>
+<div id="empty" hidden><strong>没有找到匹配的章节</strong><p>试试「打点」「截图」或「快捷键」。</p><button id="reset">查看全部章节</button></div>
+</main></div>
+<dialog id="lightbox" aria-labelledby="photo-title"><div><strong id="photo-title"></strong><button id="close-photo">关闭大图</button></div><img alt=""></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const field = byId('find');
+const photo = byId('lightbox');
+const nav = document.querySelector('nav');
+const headers = document.querySelector('header');
+const normalize = str => str.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+const entries = Array.from(nav.querySelectorAll('a'), link => {
+  const section = byId(link.hash.slice(1));
+  const entry = {link, section, text: normalize(section.textContent)};
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    section.scrollIntoView({block:'start'});
+    section.querySelector('h2').focus({preventScroll:true});
+    select(entry);
+  });
+  return entry;
+});
+function select(active) {
+  for (const {link} of entries) link.removeAttribute('aria-current');
+  if (!active) return;
+  active.link.setAttribute('aria-current', 'location');
+  if (headers.scrollHeight > headers.clientHeight) {
+    const row = active.link.getBoundingClientRect();
+    const bounds = headers.getBoundingClientRect();
+    if (row.top < bounds.top) headers.scrollTop += row.top - bounds.top;
+    else if (row.bottom > bounds.bottom) headers.scrollTop += row.bottom - bounds.bottom;
+  }
+  const start = active.link.offsetLeft - nav.offsetLeft;
+  if (start < nav.scrollLeft || start + active.link.offsetWidth > nav.scrollLeft + nav.clientWidth)
+    nav.scrollLeft = start;
+}
+function update() {
+  const visible = entries.filter(e => !e.section.hidden);
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 && window.scrollY > 2)
+    return select(visible.at(-1));
+  const y = getComputedStyle(headers).position === 'sticky' && innerWidth <= 780 ? headers.offsetHeight : 0;
+  select(visible.filter(e => e.section.getBoundingClientRect().top < y + 64).at(-1) || visible[0]);
+}
+function filter() {
+  const term = normalize(field.value);
+  let count = 0;
+  for (const entry of entries) {
+    entry.section.hidden = entry.link.hidden = !entry.text.includes(term);
+    if (!entry.section.hidden) count++;
+  }
+  byId('match').textContent = term ? '找到 ' + count + ' 个章节' : '';
+  byId('empty').hidden = count > 0;
+  window.scrollTo(0, 0);
+  update();
+}
+function reset() { field.value = ''; filter(); field.focus(); }
+field.addEventListener('input', filter);
+byId('reset').addEventListener('click', reset);
+document.addEventListener('scroll', update, {passive:true});
+window.addEventListener('resize', update);
+for (const btn of document.querySelectorAll('.zoom')) btn.addEventListener('click', () => {
+  const img = btn.querySelector('img');
+  const large = photo.querySelector('img');
+  large.alt = img.alt;
+  large.src = img.src;
+  byId('photo-title').textContent = btn.closest('section').querySelector('h2').lastChild.textContent;
+  photo.showModal();
+});
+byId('close-photo').addEventListener('click', () => photo.close());
+photo.addEventListener('click', event => {
+  if (event.target === photo || event.target.tagName === 'IMG') photo.close();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.isComposing) return;
+  event.preventDefault();
+  if (photo.open) photo.close();
+  else if (field.value) reset();
+  else if (window.parent !== window) window.parent.postMessage({type:'offline-manual-close'}, '*');
+});
+update();
+</script></body></html>
